@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catalog-rag"
+version = "0.1.0"
+description = "Grounded product search with hybrid retrieval: hard filters + local semantic match."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Israel Ortiz" }]
+keywords = ["rag", "retrieval", "semantic-search", "embeddings", "ecommerce"]
+
+# Core runtime deps are intentionally light so CI and tests stay fast and
+# fully offline. Real sentence-transformers embeddings live in the optional
+# [st] extra; src/rag/embed.py degrades gracefully to a deterministic local
+# hashing embedder when that extra is not installed (still no API calls).
+dependencies = [
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "streamlit>=1.33",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Real local transformer embeddings (pulls torch). Used in `make setup`.
+st = ["sentence-transformers>=2.7"]
+# Optional real LLM provider for grounded summaries (demo mode needs nothing).
+llm = ["openai>=1.30"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/israelortizcpsc/catalog-rag"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["assets"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, comprehensions.
+select = ["E", "F", "I", "B", "UP", "C4"]
+ignore = ["E501"]  # long lines tolerated in comments/docstrings
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src", ".", "data"]
