@@ -2,8 +2,6 @@
 
 > "Find brass sconces under $400 for a coastal project" → grounded, attribute-aware results over a product catalog. **Hybrid retrieval** (hard filters + semantic match) so price and finish constraints are *always* respected — no vector-search drift into a $900 fixture.
 
-🔗 **Live demo:** [your-deploy-url]
-
 ![Catalog RAG demo: a natural-language query returning filtered, ranked products](assets/demo.gif)
 
 ## What it does
